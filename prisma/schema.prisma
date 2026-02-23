@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Project {
+  id              String   @id @default(cuid())
+  title           String
+  description     String
+  longDescription String
+  mainImage       String
+  images          String[]
+  tags            String[]
+  stack           String[]
+  liveLink        String?
+  codeLink        String?
+  role            String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Skill {
+  id        String   @id @default(cuid())
+  name      String
+  category  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CV {
+  id        String   @id @default(cuid())
+  fileUrl   String
+  version   String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Settings {
+  id                  String   @id @default("global")
+  fullName            String?
+  jobTitle            String?
+  bio                 String?
+  avatarUrl           String?
+  email               String?
+  github              String?
+  linkedin            String?
+  twitter             String?
+  instagram           String?
+  whatsapp            String?
+  enableNotifications Boolean  @default(true)
+  updatedAt           DateTime @updatedAt
+}

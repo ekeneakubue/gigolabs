@@ -1,8 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #dde1e7;
+  --foreground: #212529;
+  --muted: rgba(33, 37, 41, 0.5);
+  --muted-65: rgba(33, 37, 41, 0.65);
+  --muted-60: rgba(33, 37, 41, 0.6);
+  --muted-55: rgba(33, 37, 41, 0.55);
+  --muted-50: rgba(33, 37, 41, 0.5);
+  --muted-45: rgba(33, 37, 41, 0.45);
+  --muted-40: rgba(33, 37, 41, 0.4);
+  --muted-38: rgba(33, 37, 41, 0.38);
+  --muted-70: rgba(33, 37, 41, 0.7);
+  --muted-12: rgba(33, 37, 41, 0.12);
+  --shadow-light: rgba(255, 255, 255, 0.55);
+  --shadow-dark: rgba(94, 104, 121, 0.35);
+  --font-google-sans: "Google Sans Flex", var(--font-outfit), sans-serif;
+}
+
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('https://fonts.gstatic.com/s/googlesansflex/v16/t5t2IQcYNIWbFgDgAAzZ34auoVyXkJCOvp3SFWJbN5hF8LG572o.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+
+/* ── Dark mode token overrides ────────────────────────────────────── */
+.dark {
+  --background: #1a1d23;
+  --foreground: #e8eaf0;
+  --muted: rgba(232, 234, 240, 0.5);
+  --muted-65: rgba(232, 234, 240, 0.65);
+  --muted-60: rgba(232, 234, 240, 0.6);
+  --muted-55: rgba(232, 234, 240, 0.55);
+  --muted-50: rgba(232, 234, 240, 0.5);
+  --muted-45: rgba(232, 234, 240, 0.45);
+  --muted-40: rgba(232, 234, 240, 0.4);
+  --muted-38: rgba(232, 234, 240, 0.38);
+  --muted-70: rgba(232, 234, 240, 0.7);
+  --muted-12: rgba(232, 234, 240, 0.1);
+  --shadow-light: rgba(255, 255, 255, 0.05);
+  --shadow-dark: rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -12,15 +51,126 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+::selection {
+  background: rgba(33, 37, 41, 0.15);
+}
+
+.dark ::selection {
+  background: rgba(232, 234, 240, 0.15);
+}
+
+/* ── Neumorphic shadow utilities ──────────────────────────────────── */
+.shadow-neu {
+  box-shadow:
+    var(--shadow-light) -5px -5px 9px 0px,
+    var(--shadow-dark) 5px 5px 9px 0px;
+}
+
+.shadow-neu-sm {
+  box-shadow:
+    var(--shadow-light) -3px -3px 6px 0px,
+    var(--shadow-dark) 3px 3px 6px 0px;
+}
+
+.shadow-neu-inset {
+  box-shadow:
+    inset var(--shadow-light) -3px -3px 6px 0px,
+    inset var(--shadow-dark) 3px 3px 6px 0px;
+}
+
+/* ── Transitions ─────────────────────────────────────────────────── */
+body,
+header,
+main,
+footer,
+section,
+article,
+nav,
+span,
+div {
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* ── Animations ───────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+
+  100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+  }
+}
+
+@keyframes skillFloat {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.75s cubic-bezier(0.22, 0.68, 0, 1.2) both;
+}
+
+.animate-drift {
+  animation: drift 9s ease-in-out infinite;
+}
+
+@keyframes theme-icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(-30deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ── Nav link styles ──────────────────────────────────────────────── */
+.nav-link {
+  color: var(--muted);
+}
+
+.nav-link:hover {
+  color: var(--foreground);
 }
